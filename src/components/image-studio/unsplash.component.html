@@ -1,0 +1,54 @@
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Unsplash Integration</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Search for high-quality stock photos from Unsplash. Requires an Unsplash API key.</p>
+  </div>
+
+  <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+      <div class="md:col-span-2">
+        <label for="prompt" class="block text-sm font-medium">Prompt</label>
+        <input 
+            type="text"
+            id="prompt"
+            [(ngModel)]="prompt"
+            (keyup.enter)="search()"
+            placeholder="e.g., nature, business, city"
+            class="mt-1 w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent"
+        >
+      </div>
+       <div>
+        <label for="orientation" class="block text-sm font-medium">Orientation</label>
+         <select id="orientation" [(ngModel)]="orientation" class="mt-1 w-full p-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-md">
+            <option value="any">Any</option>
+            <option value="landscape">Landscape</option>
+            <option value="portrait">Portrait</option>
+            <option value="square">Square</option>
+        </select>
+       </div>
+      <button (click)="search()" [disabled]="isLoading()" class="w-full bg-gradient-to-r from-accent to-green-500 dark:from-accent-dark dark:to-green-400 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+        @if(isLoading()) {
+            <span>Searching...</span>
+        } @else {
+            <span>Search Unsplash</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if(isLoading()) {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 animate-pulse">
+      @for (_ of [1,2,3,4,5,6,7,8]; track _) {
+        <div class="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg"></div>
+      }
+    </div>
+  } @else {
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      @for (image of results(); track image.id) {
+        <div class="group relative aspect-square">
+          <img [src]="image.url" [alt]="image.alt" class="w-full h-full object-cover rounded-lg">
+        </div>
+      }
+    </div>
+  }
+</div>

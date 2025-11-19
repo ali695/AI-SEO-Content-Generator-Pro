@@ -1,0 +1,74 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Keyword Strategy Builder</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Create intent-based content strategies from a single seed keyword.</p>
+  </div>
+  
+  <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <input 
+        type="text"
+        [(ngModel)]="seedKeyword"
+        (keyup.enter)="generateStrategy()"
+        placeholder="Enter a broad topic or seed keyword..."
+        class="flex-grow p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent"
+      >
+      <button (click)="generateStrategy()" [disabled]="isLoading()" class="w-full sm:w-auto bg-gradient-to-r from-accent to-green-500 dark:from-accent-dark dark:to-green-400 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+        @if(isLoading()) {
+            <span>Generating...</span>
+        } @else {
+            <span>Generate Strategy</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if(isLoading()) {
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md animate-pulse">
+        <div class="space-y-4">
+             @for(_ of [1,2,3]; track _) {
+                <div class="h-12 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
+             }
+        </div>
+    </div>
+  }
+
+  @if(strategy(); as strat) {
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-3">
+        <h2 class="text-xl font-semibold mb-4">Content Strategy for: <span class="text-accent dark:text-accent-dark">{{ seedKeyword() }}</span></h2>
+        @for(cluster of strat.clusters; track cluster.clusterName) {
+            <div>
+                <button (click)="toggleCluster(cluster.clusterName)" class="w-full text-left p-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg flex justify-between items-center hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                    <div>
+                        <h3 class="font-semibold text-lg">{{ cluster.clusterName }}</h3>
+                        <div class="text-xs text-gray-500 dark:text-gray-400 space-x-4">
+                            <span>Difficulty: {{ cluster.overallDifficulty }}/100</span>
+                            <span>Est. Volume: {{ cluster.totalEstimatedVolume | number }}</span>
+                        </div>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform" [class.rotate-180]="openCluster() === cluster.clusterName" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                @if(openCluster() === cluster.clusterName) {
+                    <div class="py-2 pl-4 space-y-3 mt-1 border-l-2 border-accent dark:border-accent-dark">
+                        @for(idea of cluster.contentIdeas; track idea.suggestedTitle) {
+                            <div class="p-3 bg-white dark:bg-gray-700/30 rounded-md border dark:border-gray-600/50">
+                                <p class="font-medium">{{ idea.suggestedTitle }}</p>
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                    <strong>Type:</strong> {{ idea.pageType }} | <strong>Primary Keyword:</strong> {{ idea.primaryKeyword }}
+                                </p>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        }
+    </div>
+  } @else if(!isLoading()) {
+    <div class="text-center py-12 px-6 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border-2 border-dashed border-neutral-300 dark:border-neutral-700 rounded-xl shadow-sm">
+        <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Ready to Build a Strategy?</h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Enter a topic above to generate a full content plan.</p>
+    </div>
+  }
+
+</div>

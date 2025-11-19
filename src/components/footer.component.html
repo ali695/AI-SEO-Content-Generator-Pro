@@ -1,0 +1,76 @@
+<footer class="p-8 md:p-12 bg-neutral-50 dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800/30">
+  <div class="container mx-auto max-w-[1320px]">
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+      <!-- Logo & Intro -->
+      <div class="col-span-2 md:col-span-2">
+         <div (click)="onNavigate('home')" class="flex items-center space-x-2 cursor-pointer">
+            <span class="text-3xl">✨</span>
+            <span class="text-lg font-bold font-display text-neutral-800 dark:text-white">AI Page Generator Pro</span>
+        </div>
+        <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400 max-w-xs">The modern SaaS platform for generating complete content ecosystems.</p>
+      </div>
+
+      <!-- Product -->
+      <div>
+        <h3 class="font-semibold text-neutral-900 dark:text-white">Product</h3>
+        <ul class="mt-4 space-y-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <li><button (click)="onNavigate('home')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Overview</button></li>
+          <li><button (click)="onNavigate('features')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Features</button></li>
+          <li><button (click)="onNavigate('templates')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Templates</button></li>
+          <li><button (click)="onNavigate('pricing')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Pricing</button></li>
+           <li><button (click)="onNavigate('help')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Docs</button></li>
+        </ul>
+      </div>
+      <!-- Tools -->
+      <div>
+        <h3 class="font-semibold text-neutral-900 dark:text-white">Tools</h3>
+        <ul class="mt-4 space-y-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <li><button (click)="onNavigate('keyword-studio')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Keyword Studio</button></li>
+          <li><button (click)="onNavigate('blogs')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Blog Studio</button></li>
+          <li><button (click)="onNavigate('bulk-creator')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Bulk Creator</button></li>
+          <li><button (click)="onNavigate('schema-builder')" class="hover:text-primary dark:hover:text-primary-dark transition-colors">Schema Builder</button></li>
+        </ul>
+      </div>
+       <!-- Connect -->
+      <div>
+        <h3 class="font-semibold text-neutral-900 dark:text-white">Connect</h3>
+        <ul class="mt-4 space-y-3 text-sm text-neutral-500 dark:text-neutral-400">
+          <li>
+            <a href="mailto:ma7122671@gmail.com" class="hover:text-primary dark:hover:text-primary-dark flex items-center space-x-2 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+              </svg>
+              <span>Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/ali-haider-8b8a8b1b0/" target="_blank" rel="noopener" class="hover:text-primary dark:hover:text-primary-dark flex items-center space-x-2 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+           <li>
+            <a href="https://wa.me/923035896768" target="_blank" rel="noopener" class="hover:text-primary dark:hover:text-primary-dark flex items-center space-x-2 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.487 5.235 3.487 8.413 0 6.556-5.338 11.891-11.893 11.891-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.447-4.433-9.886-9.888-9.886-5.448 0-9.886 4.434-9.889 9.885-.002 2.024.63 3.891 1.739 5.605l-1.072 3.912 3.912-1.072z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-8 border-t border-neutral-200 dark:border-neutral-800/50 pt-8 flex flex-col sm:flex-row justify-between items-center text-sm text-neutral-500 dark:text-neutral-400">
+      <p>&copy; 2024 AI Page Generator Pro. All rights reserved.</p>
+      <div class="flex space-x-4 mt-4 sm:mt-0">
+        <a href="#" class="hover:text-primary dark:hover:text-primary-dark">Terms of Service</a>
+        <a href="#" class="hover:text-primary dark:hover:text-primary-dark">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>

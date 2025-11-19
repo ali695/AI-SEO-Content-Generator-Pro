@@ -1,0 +1,90 @@
+
+<div class="space-y-8">
+  <div class="flex flex-wrap justify-between items-center gap-4">
+    <div>
+        <h1 class="text-3xl font-bold text-neutral-900 dark:text-white">Logs / History</h1>
+        <p class="text-neutral-600 dark:text-neutral-400 mt-1">Review your past content generations.</p>
+    </div>
+    <div class="flex items-center space-x-2">
+      <button (click)="exportToCsv()" class="px-4 py-2 text-sm font-medium text-neutral-700 bg-white dark:bg-neutral-800 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-600 rounded-md hover:bg-neutral-50 dark:hover:bg-neutral-700">Export CSV</button>
+      <button (click)="clearHistory()" class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-md hover:bg-red-700">Clear History</button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="relative">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      placeholder="Search logs by topic, provider, or mode..."
+      class="w-full p-3 pl-10 border border-neutral-300 dark:border-neutral-700/40 rounded-md bg-white dark:bg-neutral-900 focus:ring-primary focus:border-primary"
+    >
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+      <svg class="w-5 h-5 text-neutral-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" /></svg>
+    </div>
+  </div>
+
+  <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+      @if (paginatedLogs().length > 0) {
+        <table class="min-w-full divide-y divide-neutral-200 dark:divide-neutral-700">
+          <thead class="bg-neutral-50 dark:bg-neutral-800/50">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-300 uppercase tracking-wider">Date & Time</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-300 uppercase tracking-wider">Topic / Keyword</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-300 uppercase tracking-wider">Provider</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-neutral-500 dark:text-neutral-300 uppercase tracking-wider">Mode</th>
+              <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-neutral-500 dark:text-neutral-300 uppercase tracking-wider">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white dark:bg-neutral-900/80 divide-y divide-neutral-200 dark:divide-neutral-700">
+            @for (log of paginatedLogs(); track log.timestamp) {
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">{{ log.timestamp | date:'short' }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-neutral-900 dark:text-neutral-200">{{ log.topic }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm"><span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300">{{ log.provider }}</span></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-neutral-500 dark:text-neutral-400">{{ log.mode }}</td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                   <button (click)="reopenProject(log)" title="Reopen Project" class="text-primary hover:text-primary-hover dark:text-primary-dark dark:hover:text-primary-dark/80">
+                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.204 2.272.75.75 0 10-1.21-.896a7 7 0 0011.625-2.872.75.75 0 00-1.21-.404zM4.688 8.576a5.5 5.5 0 019.204-2.272.75.75 0 001.21.896a7 7 0 00-11.625 2.872.75.75 0 001.21.404z" clip-rule="evenodd" /></svg>
+                   </button>
+                   <button (click)="deleteLog(log.timestamp)" title="Delete" class="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300">
+                     <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" /></svg>
+                   </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+         <!-- Pagination -->
+        <nav class="flex items-center justify-between border-t border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900/80 px-4 py-3 sm:px-6">
+            <div class="flex-1 flex justify-between sm:hidden">
+              <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1" class="relative inline-flex items-center px-4 py-2 border border-neutral-300 text-sm font-medium rounded-md text-neutral-700 bg-white hover:bg-neutral-50 disabled:opacity-50">Previous</button>
+              <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" class="relative ml-3 inline-flex items-center px-4 py-2 border border-neutral-300 text-sm font-medium rounded-md text-neutral-700 bg-white hover:bg-neutral-50 disabled:opacity-50">Next</button>
+            </div>
+            <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+              <div><p class="text-sm text-neutral-700 dark:text-neutral-400">Showing <span class="font-medium">{{ (currentPage() - 1) * itemsPerPage + 1 }}</span> to <span class="font-medium">{{ Math.min(currentPage() * itemsPerPage, filteredLogs().length) }}</span> of <span class="font-medium">{{ filteredLogs().length }}</span> results</p></div>
+              <div>
+                <nav class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
+                  <button (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1" class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-sm font-medium text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-700 disabled:opacity-50"><span>&laquo;</span></button>
+                  <button (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()" class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-neutral-300 dark:border-neutral-600 bg-white dark:bg-neutral-800 text-sm font-medium text-neutral-500 hover:bg-neutral-50 dark:hover:bg-neutral-700 disabled:opacity-50"><span>&raquo;</span></button>
+                </nav>
+              </div>
+            </div>
+        </nav>
+
+      } @else {
+        <div class="text-center py-12 px-6">
+          <svg class="mx-auto h-12 w-12 text-neutral-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z" /></svg>
+          <h3 class="mt-2 text-sm font-medium text-neutral-900 dark:text-white">No Results Found</h3>
+          @if(searchTerm()) {
+             <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Your search for "{{ searchTerm() }}" did not return any results.</p>
+          } @else {
+             <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">Get started by generating some new content.</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,47 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Free Q&A Keyword Finder</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Find question-based keywords (who, what, where, why, how) for your topic.</p>
+  </div>
+
+  <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+    <div class="flex flex-col sm:flex-row gap-4">
+      <input 
+        type="text"
+        [(ngModel)]="seedKeyword"
+        (keyup.enter)="generate()"
+        placeholder="Enter a topic..."
+        class="flex-grow p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent"
+      >
+      <button (click)="generate()" [disabled]="isGenerating()" class="w-full sm:w-auto bg-gradient-to-r from-accent to-green-500 dark:from-accent-dark dark:to-green-400 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+        @if(isGenerating()) {
+            <span>Finding Questions...</span>
+        } @else {
+            <span>Find Q&A Keywords</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if(isGenerating()) {
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md animate-pulse">
+        <div class="space-y-3">
+            @for(_ of [1,2,3,4,5,6,7,8]; track _) {
+                <div class="h-6 bg-gray-200 dark:bg-gray-700 rounded-md"></div>
+            }
+        </div>
+    </div>
+  }
+
+  @if(results().length > 0) {
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-semibold mb-4">Generated Questions</h2>
+      <ul class="space-y-2 list-disc list-inside">
+        @for(keyword of results(); track keyword) {
+            <li class="text-gray-800 dark:text-gray-200">{{ keyword }}</li>
+        }
+      </ul>
+    </div>
+  }
+</div>

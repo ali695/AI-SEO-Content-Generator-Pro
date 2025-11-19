@@ -1,0 +1,92 @@
+
+<div 
+  [class.flex]="isDashboardLayout()" 
+  [class.flex-col]="isDashboardLayout()" 
+  [class.h-screen]="isDashboardLayout()" 
+  [class.overflow-hidden]="isDashboardLayout()" 
+  class="bg-neutral-100 dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200">
+  @if (isDashboardLayout()) {
+    <app-header 
+      [activeView]="activeView()"
+      (toggleSidebar)="toggleSidebar()" 
+      (viewChanged)="changeView($event)"
+      (logout)="handleLogout()">
+    </app-header>
+    
+    <!-- REFACTORED LAYOUT for scrolling -->
+    <div class="flex-1 flex overflow-y-hidden relative">
+      <app-sidebar 
+        [isOpen]="isSidebarOpen()"
+        [isCollapsed]="isSidebarCollapsed()"
+        [activeView]="activeView()"
+        (closeSidebar)="isSidebarOpen.set(false)"
+        (viewChanged)="changeView($event)"
+        (toggleCollapse)="toggleSidebarCollapse()">
+      </app-sidebar>
+
+      <main class="flex-1 overflow-y-auto">
+        <div 
+          class="flex flex-col min-h-full transition-all duration-300 ease-in-out"
+          [class.lg:ml-64]="!isSidebarCollapsed()"
+          [class.lg:ml-20]="isSidebarCollapsed()">
+          <div class="flex-1 w-full mx-auto px-4 sm:px-6 py-8 max-w-[1320px]">
+             <app-breadcrumb [currentView]="activeView()"></app-breadcrumb>
+            @switch (activeView()) {
+              @case ('dashboard') { <app-dashboard (toast)="showToast($event)" (viewChanged)="changeView($event)"></app-dashboard> }
+              @case ('blogs') { <app-blogs (toast)="showToast($event)" (viewChanged)="changeView($event)"></app-blogs> }
+              @case ('keyword-studio') { <app-keyword-studio (toast)="showToast($event)" (viewChanged)="changeView($event)"></app-keyword-studio> }
+              @case ('bulk-creator') { <app-bulk-page-builder (toast)="showToast($event)"></app-bulk-page-builder> }
+              @case ('schema-builder') { <app-schema-meta-builder (toast)="showToast($event)"></app-schema-meta-builder> }
+              @case ('connect-api') { <app-api-settings (toast)="showToast($event)"></app-api-settings> }
+              @case ('templates') { <app-templates (toast)="showToast($event)" (viewChanged)="changeView($event)"></app-templates> }
+              @case ('history') { <app-logs (toast)="showToast($event)"></app-logs> }
+              @case ('image-generator') { <app-image-generator (toast)="showToast($event)" (viewChanged)="changeView($event)"></app-image-generator> }
+              @case ('help') { <app-help></app-help> }
+              @case('content-analyzer') { <app-content-analyzer /> }
+              @case('lsi-generator') { <app-lsi-keyword-generator /> }
+              @case('long-tail-generator') { <app-long-tail-generator /> }
+              @case('qa-finder') { <app-qa-keyword-finder /> }
+              @case('short-tail-clusterer') { <app-short-tail-clusterer /> }
+
+              <!-- New Components -->
+              @case('keyword-overview') { <app-keyword-overview /> }
+              @case('keyword-strategy-builder') { <app-keyword-strategy-builder /> }
+              @case('position-tracking') { <app-position-tracking /> }
+              @case('organic-traffic-insights') { <app-organic-traffic-insights /> }
+              @case('page-content-generator') { <app-page-content-generator /> }
+              @case('product-content-writer') { <app-product-content-writer /> }
+              @case('bulk-product-pages') { <app-bulk-product-pages /> }
+              @case('bulk-meta-fields') { <app-bulk-meta-fields /> }
+              @case('freepik-integration') { <app-freepik /> }
+              @case('unsplash-integration') { <app-unsplash /> }
+              @case('nanobanana-integration') { <app-nanobanana /> }
+              @case('ai-mockup-builder') { <app-ai-mockup-builder /> }
+              @case('account-settings') { <app-account-settings /> }
+              @case('subscription') { <app-subscription /> }
+            }
+          </div>
+          <app-footer (viewChanged)="changeView($event)"></app-footer>
+        </div>
+      </main>
+    </div>
+  } @else {
+    <div class="flex flex-col min-h-screen">
+      <app-header [activeView]="activeView()" (viewChanged)="changeView($event)"></app-header>
+       <main class="flex-grow">
+         @switch (activeView()) {
+            @case('home') { <app-home (viewChanged)="changeView($event)"/> }
+            @case('features') { <app-features (viewChanged)="changeView($event)"/> }
+            @case('tools') { <app-tools (viewChanged)="changeView($event)"/> }
+            @case('templates') { <app-templates (toast)="showToast($event)" (viewChanged)="changeView($event)"/> }
+            @case('pricing') { <app-pricing (viewChanged)="changeView($event)"/> }
+            @case('contact') { <app-contact /> }
+            @case('login') { <app-login (loginSuccess)="handleLogin()" (viewChanged)="changeView($event)"/> }
+            @case('signup') { <app-signup (signupSuccess)="handleSignup()" (viewChanged)="changeView($event)"/> }
+         }
+       </main>
+       <app-footer (viewChanged)="changeView($event)"></app-footer>
+    </div>
+  }
+  <app-toast [message]="toast()"></app-toast>
+  <app-ai-agent></app-ai-agent>
+</div>

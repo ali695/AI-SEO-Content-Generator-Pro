@@ -1,0 +1,102 @@
+
+<header 
+  class="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 py-4 bg-white/70 dark:bg-neutral-950/80 backdrop-blur-lg border-b transition-all duration-300"
+  [class.shadow-md]="isScrolled()"
+  [class.border-neutral-200]="themeService.theme() === 'light'"
+  [class.dark:border-neutral-800]="themeService.theme() === 'dark'">
+  <div class="flex items-center space-x-4">
+    @if (isDashboardLayout()) {
+      <button (click)="toggleSidebar.emit()" class="text-neutral-500 dark:text-neutral-400 focus:outline-none lg:hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    }
+    <div (click)="onNavigate('home')" class="flex items-center space-x-2 cursor-pointer">
+       <span class="text-3xl">✨</span>
+      <span class="text-xl font-extrabold font-display text-neutral-900 dark:text-white">AI Page Generator Pro</span>
+    </div>
+  </div>
+
+  <nav class="hidden md:flex flex-1 justify-center items-center gap-x-6 gap-y-2 text-sm font-semibold text-neutral-600 dark:text-neutral-300 flex-wrap">
+    <button (click)="onNavigate('features')" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group py-2">
+      <span [class.text-primary-600]="activeView === 'features'" [class.dark:text-primary-400]="activeView === 'features'">Features</span>
+      <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" [class.scale-x-100]="activeView === 'features'"></span>
+    </button>
+    <button (click)="onNavigate('tools')" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group py-2">
+      <span [class.text-primary-600]="activeView === 'tools'" [class.dark:text-primary-400]="activeView === 'tools'">Tools</span>
+      <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" [class.scale-x-100]="activeView === 'tools'"></span>
+    </button>
+    <button (click)="onNavigate('templates')" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group py-2">
+      <span [class.text-primary-600]="activeView === 'templates'" [class.dark:text-primary-400]="activeView === 'templates'">Templates</span>
+      <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" [class.scale-x-100]="activeView === 'templates'"></span>
+    </button>
+    <button (click)="onNavigate('pricing')" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group py-2">
+      <span [class.text-primary-600]="activeView === 'pricing'" [class.dark:text-primary-400]="activeView === 'pricing'">Pricing</span>
+      <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" [class.scale-x-100]="activeView === 'pricing'"></span>
+    </button>
+    <button (click)="onNavigate('contact')" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative group py-2">
+      <span [class.text-primary-600]="activeView === 'contact'" [class.dark:text-primary-400]="activeView === 'contact'">Contact</span>
+      <span class="absolute bottom-0 left-0 w-full h-0.5 bg-primary-500 scale-x-0 group-hover:scale-x-100 transition-transform duration-300" [class.scale-x-100]="activeView === 'contact'"></span>
+    </button>
+  </nav>
+
+  <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+    <div class="flex items-center space-x-2">
+      <!-- Country Dropdown -->
+      <div class="relative country-dropdown-trigger">
+        <button (click)="isCountryDropdownOpen.set(!isCountryDropdownOpen())" class="flex items-center justify-center w-8 h-8 text-sm rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+          <span>{{ settingsService.country().flag }}</span>
+        </button>
+        @if(isCountryDropdownOpen()) {
+          <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-neutral-800 rounded-md shadow-lg py-1 max-h-60 overflow-y-auto border dark:border-neutral-700">
+            @for(country of settingsService.countries; track country.code) {
+              <button (click)="selectCountry(country)" class="flex items-center w-full text-left px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700">
+                <span class="mr-2">{{ country.flag }}</span>
+                <span>{{ country.name }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <!-- Language Dropdown -->
+      <div class="relative lang-dropdown-trigger">
+        <button (click)="isLangDropdownOpen.set(!isLangDropdownOpen())" class="flex items-center justify-center w-8 h-8 text-sm rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors">
+            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M7.75 2.75a.75.75 0 0 0-1.5 0v1.258a32.987 32.987 0 0 0-3.599.278.75.75 0 1 0 .258 1.487 31.545 31.545 0 0 1 6.683 0 .75.75 0 0 0 .258-1.487 32.987 32.987 0 0 0-3.599-.278V2.75z" /><path fill-rule="evenodd" d="M8.5 7.252V18a.75.75 0 0 1-1.5 0V7.252a.75.75 0 0 1 1.5 0ZM10 4.132a.75.75 0 0 1 .75.75v12.368a.75.75 0 0 1-1.5 0V4.882a.75.75 0 0 1 .75-.75Z" clip-rule="evenodd" /></svg>
+        </button>
+        @if(isLangDropdownOpen()) {
+           <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-neutral-800 rounded-md shadow-lg py-1 max-h-60 overflow-y-auto border dark:border-neutral-700">
+            @for(lang of settingsService.languages; track lang.code) {
+              <button (click)="selectLanguage(lang)" class="block w-full text-left px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700">{{ lang.name }}</button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+    
+    @if(isLoggedIn()) {
+      <div class="relative group">
+        <button class="font-semibold text-sm px-4 py-2 rounded-md hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors flex items-center space-x-2">
+          <span>My Account</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"></path></svg>
+        </button>
+        <div class="absolute right-0 mt-2 w-48 bg-white dark:bg-neutral-800 rounded-md shadow-lg py-1 hidden group-hover:block border dark:border-neutral-700">
+            <button (click)="onNavigate('dashboard')" class="block w-full text-left px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700">Dashboard</button>
+            <button (click)="onNavigate('connect-api')" class="block w-full text-left px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700">Connect API</button>
+            <button (click)="logout.emit()" class="block w-full text-left px-4 py-2 text-sm text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-700">Logout</button>
+        </div>
+      </div>
+       <button (click)="onNavigate('dashboard')" class="hidden sm:block font-semibold text-sm text-white px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm transform hover:scale-[1.02] active:scale-[0.98]">Go to Dashboard</button>
+    } @else {
+      <button (click)="onNavigate('login')" class="hidden sm:block font-semibold text-sm text-neutral-700 dark:text-neutral-200 px-4 py-2 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors border border-neutral-300 dark:border-neutral-700">Sign In</button>
+      <button (click)="onNavigate('signup')" class="hidden sm:block font-semibold text-sm text-white px-4 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm transform hover:scale-[1.02] active:scale-[0.98]">Sign Up</button>
+      <button (click)="onNavigate('dashboard')" class="sm:hidden font-semibold text-sm text-white px-3 py-2 rounded-lg bg-primary-600 hover:bg-primary-700 transition-colors shadow-sm">Dashboard</button>
+    }
+    
+     <button (click)="toggleTheme()" class="p-2 rounded-full text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus:outline-none transition-colors duration-200">
+      @if (themeService.theme() === 'light') {
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" /></svg>
+      } @else {
+        <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" /></svg>
+      }
+    </button>
+  </div>
+</header>

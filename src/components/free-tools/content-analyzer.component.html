@@ -1,0 +1,70 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Free Content Analyzer</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Check word count, keyword density, and readability without an API key.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Input Section -->
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-4">
+       <div>
+        <label for="text-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Content to Analyze</label>
+        <textarea id="text-input" [(ngModel)]="text" rows="15" class="mt-1 w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent"></textarea>
+       </div>
+       <div>
+        <label for="keyword-input" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Focus Keywords (comma-separated)</label>
+        <input type="text" id="keyword-input" [(ngModel)]="focusKeyword" class="mt-1 w-full p-2 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent">
+       </div>
+       <button (click)="analyze()" [disabled]="isAnalyzing()" class="w-full bg-gradient-to-r from-accent to-green-500 dark:from-accent-dark dark:to-green-400 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+        @if(isAnalyzing()) {
+            <span>Analyzing...</span>
+        } @else {
+            <span>Analyze Content</span>
+        }
+       </button>
+    </div>
+
+    <!-- Results Section -->
+    <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+      <h2 class="text-xl font-semibold mb-4">Analysis Results</h2>
+      @if(result(); as res) {
+        <div class="space-y-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Word Count</h4>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ res.wordCount }}</p>
+                </div>
+                <div class="p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg">
+                    <h4 class="text-sm font-medium text-gray-500 dark:text-gray-400">Readability Score</h4>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ res.readabilityScore }}</p>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ res.readabilityLevel }}</p>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-semibold mb-2">Keyword Density</h4>
+                @if(res.keywordDensity.length > 0) {
+                    <ul class="space-y-2">
+                        @for(kw of res.keywordDensity; track kw.keyword) {
+                            <li class="flex justify-between items-center p-2 bg-gray-50 dark:bg-gray-700/50 rounded-md">
+                                <span class="font-medium text-sm">{{ kw.keyword }}</span>
+                                <div class="text-right">
+                                    <p class="text-sm">{{ kw.density }}</p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Count: {{ kw.count }}</p>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Enter a focus keyword to see density.</p>
+                }
+            </div>
+        </div>
+      } @else {
+        <div class="text-center py-16 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg">
+            <p class="text-gray-500 dark:text-gray-400">Your analysis will appear here.</p>
+        </div>
+      }
+    </div>
+  </div>
+</div>

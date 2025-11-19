@@ -1,0 +1,95 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Schema Builder</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Visually generate structured JSON-LD for any content type.</p>
+  </div>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    <!-- Left Column: Inputs -->
+    <div class="lg:col-span-3 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-6">
+      <div class="flex justify-between items-center">
+        <h2 class="text-xl font-semibold">1. Schema Configuration</h2>
+      </div>
+
+       <div class="bg-gray-50 dark:bg-gray-700/50 p-4 rounded-lg">
+          <label class="block text-sm font-medium mb-1">Topic for AI Autofill</label>
+          <div class="flex gap-2">
+            <input type="text" [(ngModel)]="autofillTopic" placeholder="e.g., a local plumbing business" class="flex-grow p-2 border dark:border-gray-600 rounded-md bg-white dark:bg-gray-700">
+            <button (click)="autofillWithAi()" [disabled]="isAutofilling()" class="px-4 py-2 text-sm font-medium text-white bg-accent rounded-md hover:bg-accent/90 disabled:opacity-50 flex items-center">
+               @if(isAutofilling()) {
+                <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                <span>Working...</span>
+              } @else {
+                <span>Autofill with AI</span>
+              }
+            </button>
+          </div>
+        </div>
+      
+      <!-- Tabs for Schema Type -->
+      <div class="border-b border-gray-200 dark:border-gray-700">
+        <nav class="-mb-px flex space-x-4 overflow-x-auto" aria-label="Tabs">
+          <button (click)="schemaType.set('Organization')" [class.border-accent]="schemaType() === 'Organization'" [class.dark:border-accent-dark]="schemaType() === 'Organization'" [class.text-accent]="schemaType() === 'Organization'" [class.dark:text-accent-dark]="schemaType() === 'Organization'" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">Organization</button>
+          <button (click)="schemaType.set('LocalBusiness')" [class.border-accent]="schemaType() === 'LocalBusiness'" [class.dark:border-accent-dark]="schemaType() === 'LocalBusiness'" [class.text-accent]="schemaType() === 'LocalBusiness'" [class.dark:text-accent-dark]="schemaType() === 'LocalBusiness'" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">Local Business</button>
+          <button (click)="schemaType.set('Product')" [class.border-accent]="schemaType() === 'Product'" [class.dark:border-accent-dark]="schemaType() === 'Product'" [class.text-accent]="schemaType() === 'Product'" [class.dark:text-accent-dark]="schemaType() === 'Product'" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">Product</button>
+          <button (click)="schemaType.set('Service')" [class.border-accent]="schemaType() === 'Service'" [class.dark:border-accent-dark]="schemaType() === 'Service'" [class.text-accent]="schemaType() === 'Service'" [class.dark:text-accent-dark]="schemaType() === 'Service'" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">Service</button>
+          <button (click)="schemaType.set('BlogPosting')" [class.border-accent]="schemaType() === 'BlogPosting'" [class.dark:border-accent-dark]="schemaType() === 'BlogPosting'" [class.text-accent]="schemaType() === 'BlogPosting'" [class.dark:text-accent-dark]="schemaType() === 'BlogPosting'" class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm">Blog Post</button>
+        </nav>
+      </div>
+
+      <div class="pt-4 space-y-4">
+        @switch(schemaType()) {
+          @case('Organization') {
+            <div><label class="block text-sm font-medium">Organization Name*</label><input type="text" [(ngModel)]="name" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Website URL*</label><input type="url" [(ngModel)]="url" placeholder="https://example.com" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Logo URL*</label><input type="url" [(ngModel)]="logoUrl" placeholder="https://example.com/logo.png" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Description</label><textarea [(ngModel)]="description" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></textarea></div>
+          }
+          @case('LocalBusiness') {
+            <div><label class="block text-sm font-medium">Business Name*</label><input type="text" [(ngModel)]="name" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Full Address*</label><input type="text" [(ngModel)]="address" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Phone Number</label><input type="tel" [(ngModel)]="phone" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Website URL</label><input type="url" [(ngModel)]="url" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Description</label><textarea [(ngModel)]="description" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></textarea></div>
+          }
+          @case('Product') {
+            <div><label class="block text-sm font-medium">Product Name*</label><input type="text" [(ngModel)]="name" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Brand Name*</label><input type="text" [(ngModel)]="brand" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">SKU</label><input type="text" [(ngModel)]="sku" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div class="grid grid-cols-2 gap-4">
+              <div><label class="block text-sm font-medium">Price*</label><input type="text" [(ngModel)]="price" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+              <div><label class="block text-sm font-medium">Currency*</label><input type="text" [(ngModel)]="currency" placeholder="USD" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            </div>
+            <div><label class="block text-sm font-medium">Description</label><textarea [(ngModel)]="description" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></textarea></div>
+          }
+          @case('Service') {
+            <div><label class="block text-sm font-medium">Service Name*</label><input type="text" [(ngModel)]="name" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Type of Service*</label><input type="text" [(ngModel)]="serviceTypeInput" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Provider Name</label><input type="text" [(ngModel)]="brand" placeholder="Your Company Name" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Description</label><textarea [(ngModel)]="description" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></textarea></div>
+          }
+          @case('BlogPosting') {
+            <div><label class="block text-sm font-medium">Headline*</label><input type="text" [(ngModel)]="headline" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Author Name*</label><input type="text" [(ngModel)]="author" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Page URL*</label><input type="url" [(ngModel)]="url" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></div>
+            <div><label class="block text-sm font-medium">Description</label><textarea [(ngModel)]="description" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-gray-50 dark:bg-gray-700"></textarea></div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Right Column: Previews -->
+    <div class="lg:col-span-2 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-6">
+       <h2 class="text-xl font-semibold">2. Live JSON-LD Output</h2>
+       <div>
+         <div class="flex justify-between items-center">
+            <h3 class="font-semibold text-gray-700 dark:text-gray-300">Generated Schema</h3>
+            <button (click)="copyToClipboard(JSON.stringify(jsonLd(), null, 2))" class="text-sm font-medium text-accent dark:text-accent-dark hover:underline">Copy Schema</button>
+         </div>
+         <pre class="mt-2 w-full h-[70vh] overflow-auto text-xs p-3 bg-gray-900 text-green-300 rounded-md font-mono"><code>{{ JSON.stringify(jsonLd(), null, 2) }}</code></pre>
+         <a href="https://validator.schema.org/" target="_blank" class="mt-2 text-sm text-gray-500 hover:underline">Validate with Schema.org &rarr;</a>
+       </div>
+    </div>
+  </div>
+</div>

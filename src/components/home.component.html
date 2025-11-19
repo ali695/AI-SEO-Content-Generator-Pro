@@ -1,0 +1,110 @@
+<div class="text-slate-800 dark:text-slate-200">
+  <!-- Hero Section -->
+  <main class="container mx-auto px-4 py-16 sm:py-24">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div class="text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          Create SEO-Perfect Pages, Blogs & Product Descriptions <span class="text-[#5B4FFF]">for Any Market.</span>
+        </h1>
+        <p class="mt-6 max-w-2xl mx-auto md:mx-0 text-lg text-slate-600 dark:text-slate-400">
+          Research real keywords, generate long-form content, and ship fully optimized pages with AI-backed precision.
+        </p>
+        <div class="mt-8 flex justify-center md:justify-start items-center space-x-4">
+          <button (click)="onNavigate('dashboard')" class="bg-gradient-to-r from-[#5B4FFF] to-[#00BFA6] text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:opacity-90 transition-opacity transform hover:scale-105">
+            Start Free
+          </button>
+          <button (click)="onNavigate('templates')" class="font-semibold px-6 py-3 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            Explore Templates
+          </button>
+        </div>
+      </div>
+      <div class="bg-slate-100 dark:bg-slate-800/50 p-2 rounded-xl shadow-2xl transform md:rotate-3">
+         <img src="https://i.imgur.com/G2zS0k2.png" alt="Dashboard preview" class="rounded-lg" />
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section id="features" class="py-20 bg-slate-50 dark:bg-slate-900/50">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold">Everything you need to scale content.</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2">From keyword research to final export, we've got you covered.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
+        @for (feature of features; track feature.title) {
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm hover:shadow-lg transition-shadow">
+            <span class="text-3xl">{{ feature.icon }}</span>
+            <h3 class="mt-4 font-bold text-lg text-slate-900 dark:text-white">{{ feature.title }}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ feature.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold">Built for Every Content Workflow</h2>
+      <p class="text-slate-600 dark:text-slate-400 mt-2">Whether you're a marketer, an agency, or an e-commerce brand, we have you covered.</p>
+      <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
+        @for (useCase of useCases; track useCase.title) {
+          <div class="p-6 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
+            <div class="text-4xl">{{ useCase.icon }}</div>
+            <h3 class="mt-4 font-bold text-lg">{{ useCase.title }}</h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{{ useCase.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+  
+  <!-- How it Works Section -->
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/50">
+      <div class="container mx-auto px-4 text-center">
+          <h2 class="text-3xl font-bold">How It Works in 3 Simple Steps</h2>
+           <div class="mt-12 grid md:grid-cols-3 gap-8 text-center">
+             <div class="p-6">
+                <div class="text-4xl font-bold text-[#5B4FFF]">1.</div>
+                <h3 class="mt-4 font-bold text-lg">Connect & Analyze</h3>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Connect your SEMrush/Ahrefs accounts or use our built-in AI to research localized keywords and SERP data for any country.</p>
+             </div>
+              <div class="p-6">
+                <div class="text-4xl font-bold text-[#5B4FFF]">2.</div>
+                <h3 class="mt-4 font-bold text-lg">Generate in Bulk</h3>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Input your services, cities, products, or topics. Our AI generates 900+ word pages complete with meta tags, schema, and CTAs.</p>
+             </div>
+              <div class="p-6">
+                <div class="text-4xl font-bold text-[#5B4FFF]">3.</div>
+                <h3 class="mt-4 font-bold text-lg">Review & Publish</h3>
+                <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Review the generated content in our editor, then export as HTML, DOCX, or JSON to publish directly to your CMS.</p>
+             </div>
+           </div>
+      </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h2 class="text-3xl font-bold">Loved by Content Professionals Worldwide</h2>
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+        @for (testimonial of testimonials; track testimonial.name) {
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl shadow-sm text-left">
+            <p class="text-slate-600 dark:text-slate-400">"{{ testimonial.quote }}"</p>
+            <div class="mt-4 font-semibold text-slate-900 dark:text-white">{{ testimonial.name }}</div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">{{ testimonial.title }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="py-20 bg-slate-50 dark:bg-slate-900/50">
+     <div class="container mx-auto px-4 text-center">
+         <h2 class="text-3xl font-bold">Ready to automate your content creation?</h2>
+         <button (click)="onNavigate('dashboard')" class="mt-6 bg-gradient-to-r from-[#5B4FFF] to-[#00BFA6] text-white font-semibold px-8 py-3 rounded-lg shadow-lg hover:opacity-90 transition-opacity transform hover:scale-105">
+            Go to Dashboard
+          </button>
+     </div>
+  </section>
+</div>

@@ -1,0 +1,60 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Page Content Generator</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Generate a complete, long-form page from a single topic.</p>
+  </div>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Left Column: Inputs -->
+    <div class="lg:col-span-1 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-4 h-fit">
+      <h2 class="text-xl font-semibold">Configuration</h2>
+      <div>
+        <label for="topic" class="block text-sm font-medium">Main Topic / Title</label>
+        <input type="text" id="topic" [(ngModel)]="topic" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-white dark:bg-gray-700">
+      </div>
+       <div>
+        <label for="keywords" class="block text-sm font-medium">Keywords (comma-separated)</label>
+        <textarea id="keywords" [(ngModel)]="keywords" rows="3" class="mt-1 w-full p-2 border dark:border-gray-600 rounded-md bg-white dark:bg-gray-700"></textarea>
+      </div>
+      <div>
+        <label for="tone" class="block text-sm font-medium">Content Tone</label>
+        <select id="tone" [(ngModel)]="tone" class="mt-1 block w-full p-2 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-md">
+            <option value="professional">Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="technical">Technical</option>
+            <option value="persuasive">Persuasive</option>
+        </select>
+      </div>
+       <button (click)="generate()" [disabled]="isLoading()" class="w-full bg-gradient-to-r from-primary to-accent text-white font-semibold py-2.5 px-4 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+        @if(isLoading()) {
+            <span>Generating...</span>
+        } @else {
+            <span>Generate Page</span>
+        }
+      </button>
+    </div>
+
+    <!-- Right Column: Results -->
+    <div class="lg:col-span-2 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md">
+        @if(isLoading()) {
+             <div class="text-center py-16">
+                <p class="text-gray-500 dark:text-gray-400">AI is writing your page...</p>
+            </div>
+        } @else if(result(); as res) {
+            <div class="space-y-4">
+                <div class="flex justify-end">
+                    <button (click)="copyToClipboard(res.raw)" class="text-sm font-medium text-primary dark:text-primary-dark hover:underline">Copy HTML</button>
+                </div>
+                <div class="prose dark:prose-invert max-w-none h-[60vh] overflow-y-auto p-4 border dark:border-gray-700 rounded-md" [innerHTML]="res.preview">
+                </div>
+            </div>
+        } @else {
+            <div class="text-center py-16 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg h-full flex flex-col justify-center">
+                <p class="text-gray-500 dark:text-gray-400">Your generated page will appear here.</p>
+            </div>
+        }
+    </div>
+
+  </div>
+</div>

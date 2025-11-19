@@ -1,0 +1,251 @@
+
+<div class="space-y-6">
+  <!-- Welcome / Quick Start -->
+  <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg p-6 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800">
+    <h2 class="text-2xl font-bold font-display text-neutral-900 dark:text-white">Welcome to the Dashboard</h2>
+    <p class="text-neutral-600 dark:text-neutral-400 mt-1">Ready to start creating? Here are some quick links to get you started.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+      @for (item of quickStartGuide; track item.title) {
+        <button (click)="viewChanged.emit(item.view)" class="p-4 bg-neutral-50 dark:bg-neutral-800/50 rounded-lg text-left hover:bg-white dark:hover:bg-neutral-800 transition-all duration-300 hover:shadow-lg hover:scale-[1.02] border dark:border-transparent">
+          <p class="text-2xl">{{ item.icon }}</p>
+          <h3 class="font-semibold mt-2">{{ item.title }}</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400">{{ item.description }}</p>
+        </button>
+      }
+    </div>
+  </div>
+
+
+  <!-- Wizard Progress -->
+  <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg p-4 rounded-xl shadow-sm border border-neutral-200 dark:border-neutral-800">
+    <div class="flex justify-between mb-1">
+        @for(step of wizardSteps; track step.id; let i = $index) {
+          <span 
+            class="text-xs font-semibold transition-colors text-center w-1/5"
+            [class.text-primary-600]="wizardProgress() >= ((i + 1) / wizardSteps.length) * 100"
+            [class.dark:text-primary-400]="wizardProgress() >= ((i + 1) / wizardSteps.length) * 100"
+            [class.font-bold]="currentStep() === step.id"
+            >{{ step.name }}</span>
+        }
+    </div>
+    <div class="relative w-full h-2 bg-neutral-200 rounded-full dark:bg-neutral-700">
+      <div class="bg-primary h-2 rounded-full transition-all duration-500" [style.width.%]="wizardProgress()"></div>
+    </div>
+  </div>
+  
+  @if(currentStep() !== 'selectType') {
+     <button (click)="resetWizard()" class="text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline">&larr; Start Over</button>
+  }
+
+  <!-- Step 1: Select Type -->
+  @if(currentStep() === 'selectType') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-2xl font-bold font-display mb-4 text-neutral-900 dark:text-white">Step 1: Select Content Type</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button (click)="setGenerationMode('city-service')" 
+          class="p-6 border-2 rounded-lg text-left font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-1 group"
+          [class.border-primary-500]="generationMode() === 'city-service'"
+          [class.shadow-primary-500/20]="generationMode() === 'city-service'"
+          [class.border-neutral-200]="generationMode() !== 'city-service'"
+          [class.dark:border-neutral-800]="generationMode() !== 'city-service'"
+        >
+          <svg class="w-8 h-8 mb-2 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6h1.5m-1.5 3h1.5m-1.5 3h1.5M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg>
+          <h3 class="text-lg font-semibold font-display">City + Service</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Generate local landing pages.</p>
+        </button>
+        <button (click)="setGenerationMode('keywords')" 
+          class="p-6 border-2 rounded-lg text-left font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-1 group"
+          [class.border-primary-500]="generationMode() === 'keywords'"
+          [class.shadow-primary-500/20]="generationMode() === 'keywords'"
+          [class.border-neutral-200]="generationMode() !== 'keywords'"
+          [class.dark:border-neutral-800]="generationMode() !== 'keywords'"
+        >
+          <svg class="w-8 h-8 mb-2 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" /></svg>
+          <h3 class="text-lg font-semibold font-display">Keyword List</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Create content from a keyword list.</p>
+        </button>
+        <button (click)="setGenerationMode('product')" 
+          class="p-6 border-2 rounded-lg text-left font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-1 group"
+          [class.border-primary-500]="generationMode() === 'product'"
+          [class.shadow-primary-500/20]="generationMode() === 'product'"
+          [class.border-neutral-200]="generationMode() !== 'product'"
+          [class.dark:border-neutral-800]="generationMode() !== 'product'"
+        >
+          <svg class="w-8 h-8 mb-2 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25zM6.75 12h.008v.008H6.75V12zm0 3h.008v.008H6.75V15zm0 3h.008v.008H6.75V18z" /></svg>
+          <h3 class="text-lg font-semibold font-display">Product Pages</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Generate descriptions for products.</p>
+        </button>
+        <button (click)="setGenerationMode('blog')" 
+          class="p-6 border-2 rounded-lg text-left font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-1 group"
+          [class.border-primary-500]="generationMode() === 'blog'"
+          [class.shadow-primary-500/20]="generationMode() === 'blog'"
+          [class.border-neutral-200]="generationMode() !== 'blog'"
+          [class.dark:border-neutral-800]="generationMode() !== 'blog'"
+        >
+          <svg class="w-8 h-8 mb-2 text-primary-600 dark:text-primary-400 group-hover:scale-110 transition-transform" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+          <h3 class="text-lg font-semibold font-display">Blog Clusters</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">Create related blog posts from a topic.</p>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Step 2: Input Data -->
+  @if(currentStep() === 'inputData') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-2xl font-bold font-display mb-4 text-neutral-900 dark:text-white">Step 2: Input Your Data</h2>
+      @switch (generationMode()) {
+        @case ('city-service') {
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="services" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Services (one per line)</label>
+              <textarea id="services" rows="5" [(ngModel)]="services" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary"></textarea>
+            </div>
+            <div>
+              <label for="cities" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Cities (one per line)</label>
+              <textarea id="cities" rows="5" [(ngModel)]="cities" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary"></textarea>
+            </div>
+          </div>
+        }
+        @case ('keywords') {
+            <div>
+              <label for="keywords" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Keywords (one per line)</label>
+              <textarea id="keywords" rows="5" [(ngModel)]="customKeywords" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary"></textarea>
+            </div>
+        }
+         @case ('product') {
+            <div>
+              <label for="products" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Product Names & Features</label>
+              <textarea id="products" rows="5" [(ngModel)]="products" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary"></textarea>
+            </div>
+        }
+         @case ('blog') {
+            <div>
+              <label for="blog-topic" class="block text-sm font-medium text-neutral-700 dark:text-neutral-300">Main Topic / Focus Keyword</label>
+              <input id="blog-topic" type="text" [(ngModel)]="blogTopic" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary">
+            </div>
+        }
+      }
+      <div class="flex justify-end mt-6">
+        <button (click)="setStep('analyzeKeywords')" class="px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-sm">Next: Keyword Analysis &rarr;</button>
+      </div>
+    </div>
+  }
+
+  <!-- Step 3: Keyword Analyzer -->
+  @if(currentStep() === 'analyzeKeywords') {
+      <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm text-center">
+        <h2 class="text-2xl font-bold font-display mb-4 text-neutral-900 dark:text-white">Step 3: Keyword Analysis</h2>
+        <p class="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+          Use our powerful Keyword Studio to perform deep analysis, find related terms, and discover content opportunities. Your results can be imported back here automatically.
+        </p>
+        <div class="mt-6">
+          <button (click)="viewChanged.emit('keyword-studio')" class="px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-sm">
+            Open Keyword Studio Pro
+          </button>
+        </div>
+      </div>
+      <div class="flex justify-end mt-6">
+        <button (click)="setStep('configureAI')" class="px-5 py-2.5 rounded-lg font-semibold text-sm text-neutral-700 dark:text-neutral-200 bg-neutral-200 dark:bg-neutral-800 hover:bg-neutral-300 dark:hover:bg-neutral-700 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">Skip and Continue &rarr;</button>
+      </div>
+  }
+  
+  <!-- Step 4: Configure AI -->
+  @if(currentStep() === 'configureAI') {
+     <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+        <h2 class="text-2xl font-bold font-display mb-4 text-neutral-900 dark:text-white">Step 4: AI Generation Options</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+             <!-- Left column -->
+             <div class="space-y-4">
+                <label class="flex items-center"><input type="checkbox" [(ngModel)]="includeMetaTags" class="h-4 w-4 text-primary-600 border-neutral-300 rounded focus:ring-primary-500"><span class="ml-2 text-sm">Include Meta Tags</span></label>
+                <label class="flex items-center"><input type="checkbox" [(ngModel)]="includeSchemaMarkup" class="h-4 w-4 text-primary-600 border-neutral-300 rounded focus:ring-primary-500"><span class="ml-2 text-sm">Include Schema Markup</span></label>
+                 <div>
+                    <label class="block text-sm font-medium">Content Length (approx. words)</label>
+                    <input type="range" [(ngModel)]="textLength" min="50" max="100" class="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer dark:bg-neutral-700 accent-primary-600">
+                     <div class="flex justify-between text-xs text-neutral-500 dark:text-neutral-400"><small>~900</small><small>~1200</small><small>~1500+</small></div>
+                </div>
+             </div>
+             <!-- Right column -->
+             <div class="space-y-4">
+                   <div>
+                    <label for="language" class="block text-sm font-medium">Language</label>
+                    <select id="language" [(ngModel)]="language" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md">
+                      <option>English</option>
+                      <option>German</option>
+                      <option>French</option>
+                      <option>Spanish</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="tone" class="block text-sm font-medium">Content Tone</label>
+                    <select id="tone" [(ngModel)]="contentTone" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-800 focus:outline-none focus:ring-primary focus:border-primary sm:text-sm rounded-md">
+                      <option value="professional">Professional</option>
+                      <option value="friendly">Friendly</option>
+                      <option value="technical">Technical</option>
+                      <option value="persuasive">Persuasive</option>
+                      <option value="empathetic">Empathetic</option>
+                      <option value="journalist">Journalist</option>
+                    </select>
+                  </div>
+             </div>
+        </div>
+        <div class="mt-8 pt-6 border-t dark:border-neutral-800">
+             <button (click)="generate()" [disabled]="isGenerating()" class="w-full px-5 py-3 rounded-lg font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shadow-lg disabled:opacity-50 flex items-center justify-center">
+                <svg class="w-6 h-6 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.898 20.572L16.5 21.75l-.398-1.178a3.375 3.375 0 00-2.455-2.456L12.75 18l1.178-.398a3.375 3.375 0 002.455-2.456L16.5 14.25l.398 1.178a3.375 3.375 0 002.456 2.456L20.25 18l-1.178.398a3.375 3.375 0 00-2.456 2.456z" /></svg>
+                <span>Generate Content</span>
+             </button>
+        </div>
+     </div>
+  }
+
+  <!-- Step 5: Generate & Preview -->
+  @if(currentStep() === 'generate') {
+    @if (isGenerating()) {
+        <div class="text-center py-12 px-6 bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm">
+            <div class="flex justify-center items-center"><svg class="animate-spin h-8 w-8 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg></div>
+            <h3 class="mt-4 text-lg font-medium text-neutral-900 dark:text-white">AI is generating your content...</h3>
+            <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">This may take a moment.</p>
+        </div>
+    }
+    @if(generationState() === 'success' && generationResult(); as result) {
+      <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+        <div class="flex flex-wrap items-center justify-between border-b border-neutral-200 dark:border-neutral-800 pb-2 mb-4">
+          <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+            <button (click)="setOutputTab('preview')" class="whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-sm transition-colors" [class.border-primary-500]="activeOutputTab() === 'preview'" [class.text-primary-600]="activeOutputTab() === 'preview'" [class.dark:text-primary-400]="activeOutputTab() === 'preview'" [class.border-transparent]="activeOutputTab() !== 'preview'" [class.text-neutral-500]="activeOutputTab() !== 'preview'" [class.hover:text-neutral-700]="activeOutputTab() !== 'preview'">Preview</button>
+            <button (click)="setOutputTab('raw')" class="whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-sm transition-colors" [class.border-primary-500]="activeOutputTab() === 'raw'" [class.text-primary-600]="activeOutputTab() === 'raw'" [class.dark:text-primary-400]="activeOutputTab() === 'raw'" [class.border-transparent]="activeOutputTab() !== 'raw'" [class.text-neutral-500]="activeOutputTab() !== 'raw'" [class.hover:text-neutral-700]="activeOutputTab() !== 'raw'">Raw HTML</button>
+            <button (click)="setOutputTab('json')" class="whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-sm transition-colors" [class.border-primary-500]="activeOutputTab() === 'json'" [class.text-primary-600]="activeOutputTab() === 'json'" [class.dark:text-primary-400]="activeOutputTab() === 'json'" [class.border-transparent]="activeOutputTab() !== 'json'" [class.text-neutral-500]="activeOutputTab() !== 'json'" [class.hover:text-neutral-700]="activeOutputTab() !== 'json'">JSON</button>
+            <button (click)="setOutputTab('seo')" class="whitespace-nowrap py-3 px-1 border-b-2 font-semibold text-sm transition-colors" [class.border-primary-500]="activeOutputTab() === 'seo'" [class.text-primary-600]="activeOutputTab() === 'seo'" [class.dark:text-primary-400]="activeOutputTab() === 'seo'" [class.border-transparent]="activeOutputTab() !== 'seo'" [class.text-neutral-500]="activeOutputTab() !== 'seo'" [class.hover:text-neutral-700]="activeOutputTab() !== 'seo'">SEO Summary</button>
+          </nav>
+          <div class="flex items-center flex-wrap gap-2 mt-4 sm:mt-0">
+            <button (click)="saveAsTemplate()" class="px-3 py-1.5 text-xs rounded-md font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 border dark:border-neutral-700">Save as Template</button>
+            <button (click)="downloadFile(result.raw, 'content.html', 'html')" class="px-3 py-1.5 text-xs rounded-md font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 border dark:border-neutral-700">Download HTML</button>
+            <button (click)="downloadFile(result.raw, 'content.docx', 'docx')" class="px-3 py-1.5 text-xs rounded-md font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 border dark:border-neutral-700">Download DOCX</button>
+          </div>
+        </div>
+        <div>
+          @switch (activeOutputTab()) {
+            @case ('preview') { <div [innerHTML]="result.preview" class="p-4 border rounded-md dark:border-neutral-700 prose dark:prose-invert max-w-none"></div> }
+            @case ('raw') { <textarea readonly class="w-full h-96 bg-neutral-100 dark:bg-neutral-900 text-sm p-4 rounded-md font-mono border-neutral-300 dark:border-neutral-700">{{ result.raw }}</textarea> }
+            @case ('json') { <pre class="w-full h-96 bg-neutral-900 text-sm p-4 rounded-md overflow-x-auto border-neutral-300 dark:border-neutral-700"><code>{{ result.json }}</code></pre> }
+            @case ('seo') {
+                 @if(parsedResult(); as pResult) {
+                    <div class="p-4 border rounded-md dark:border-neutral-700 space-y-4">
+                        <h3 class="font-semibold font-display">Meta Title</h3><p class="text-sm p-2 bg-neutral-100 dark:bg-neutral-800 rounded">{{ pResult.meta_tags?.title || 'Not generated' }}</p>
+                        <h3 class="font-semibold font-display">Meta Description</h3><p class="text-sm p-2 bg-neutral-100 dark:bg-neutral-800 rounded">{{ pResult.meta_tags?.description || 'Not generated' }}</p>
+                        <h3 class="font-semibold font-display">Schema Markup</h3><pre class="text-xs p-2 bg-neutral-900 rounded"><code>{{ JSON.stringify(pResult.schema_markup, null, 2) || 'Not generated' }}</code></pre>
+                    </div>
+                 } @else {
+                    <p>Could not parse SEO data.</p>
+                 }
+            }
+          }
+        </div>
+      </div>
+    }
+    @if (generationState() === 'error') {
+       <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md" role="alert">
+          <p class="font-bold">Error</p><p>{{ errorMessage() }}</p>
+        </div>
+    }
+  }
+</div>

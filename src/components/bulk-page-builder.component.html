@@ -1,0 +1,163 @@
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-neutral-900 dark:text-white">Bulk Page Creator</h1>
+    <p class="text-neutral-600 dark:text-neutral-400 mt-1">Build hundreds of SEO pages at once for cities, products, or services.</p>
+  </div>
+
+  @if (currentStep() !== 'selectType') {
+    <button (click)="startOver()" class="text-sm font-medium text-primary dark:text-primary-dark hover:underline">&larr; Start Over</button>
+  }
+
+  <!-- Step 1: Select Type -->
+  @if (currentStep() === 'selectType') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-2xl font-bold mb-4 text-neutral-900 dark:text-white">Step 1: Select Creation Type</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button (click)="setCreationType('city-service')" class="p-6 border dark:border-neutral-800 rounded-lg text-left font-medium transition-all duration-200 hover:border-primary hover:shadow-lg hover:-translate-y-1">
+          <h3 class="text-lg font-semibold">🏙️ City + Service</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">e.g., "Web Design" in "San Francisco"</p>
+        </button>
+        <button (click)="setCreationType('service-pages')" class="p-6 border dark:border-neutral-800 rounded-lg text-left font-medium transition-all duration-200 hover:border-primary hover:shadow-lg hover:-translate-y-1">
+          <h3 class="text-lg font-semibold">🛠️ Service Pages</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">e.g., "Residential Solar Installation"</p>
+        </button>
+        <button (click)="setCreationType('product-keyword')" class="p-6 border dark:border-neutral-800 rounded-lg text-left font-medium transition-all duration-200 hover:border-primary hover:shadow-lg hover:-translate-y-1">
+          <h3 class="text-lg font-semibold">📦 Product + Keywords</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">e.g., "Product Name" + "best features"</p>
+        </button>
+        <button (click)="setCreationType('blog-cluster')" class="p-6 border dark:border-neutral-800 rounded-lg text-left font-medium transition-all duration-200 hover:border-primary hover:shadow-lg hover:-translate-y-1">
+          <h3 class="text-lg font-semibold">📰 Blog Clusters</h3>
+          <p class="text-sm text-neutral-500 dark:text-neutral-400 mt-1">e.g., Pillar topic + related sub-topics</p>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Step 2: Input Data -->
+  @if (currentStep() === 'inputData') {
+     <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+       <h2 class="text-2xl font-bold mb-4 text-neutral-900 dark:text-white">Step 2: Enter Data</h2>
+        @switch (creationType()) {
+            @case('city-service') {
+                <label class="block text-sm font-medium">City | Service (one per line)</label>
+                <textarea rows="8" [(ngModel)]="cityServiceData" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700/40 rounded-md bg-white dark:bg-neutral-900 font-mono text-sm"></textarea>
+            }
+             @case('service-pages') {
+                <label class="block text-sm font-medium">Service Name (one per line)</label>
+                <textarea rows="8" [(ngModel)]="servicePagesData" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700/40 rounded-md bg-white dark:bg-neutral-900 font-mono text-sm"></textarea>
+            }
+            @case('product-keyword') {
+                 <label class="block text-sm font-medium">Product | Keywords (one per line)</label>
+                <textarea rows="8" [(ngModel)]="productKeywordData" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700/40 rounded-md bg-white dark:bg-neutral-900 font-mono text-sm"></textarea>
+            }
+            @case('blog-cluster') {
+                 <label class="block text-sm font-medium">Main Blog Topic & Sub-topics</label>
+                <textarea rows="8" [(ngModel)]="blogClusterData" class="mt-1 w-full p-2 border border-neutral-300 dark:border-neutral-700/40 rounded-md bg-white dark:bg-neutral-900 font-mono text-sm"></textarea>
+            }
+        }
+        <div class="flex items-center space-x-2 mt-2">
+            <button class="text-sm hover:underline text-primary">Import from CSV</button>
+        </div>
+         <div class="flex justify-end mt-6">
+            <button (click)="setStep('configure')" class="px-4 py-2 rounded-md font-medium text-sm text-white bg-primary hover:bg-primary-hover">Next: Configure &rarr;</button>
+        </div>
+     </div>
+  }
+  
+  <!-- Step 3: Configure -->
+  @if (currentStep() === 'configure') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-2xl font-bold mb-4 text-neutral-900 dark:text-white">Step 3: Configure Generation</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-4">
+             <div>
+                <label for="tone" class="block text-sm font-medium">Content Tone</label>
+                <select id="tone" [(ngModel)]="contentTone" class="mt-1 block w-full p-2 text-base border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 rounded-md">
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="technical">Technical</option>
+                    <option value="persuasive">Persuasive</option>
+                </select>
+            </div>
+        </div>
+        <div class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium">Page Length (approx. words)</label>
+                <input type="range" [(ngModel)]="pageLength" min="50" max="100" class="w-full h-2 bg-neutral-200 rounded-lg appearance-none cursor-pointer dark:bg-neutral-700">
+                <div class="flex justify-between text-xs"><small>~900</small><small>~1200</small><small>~1500</small></div>
+            </div>
+            <button (click)="generate()" [disabled]="isGenerating()" class="w-full px-4 py-2 rounded-md font-medium text-sm text-white bg-primary hover:bg-primary-hover disabled:opacity-50 flex items-center justify-center">
+                 <span>Generate {{ getInputData().length }} Pages</span>
+            </button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Step 4 & 5: Generate & Review -->
+  @if (currentStep() === 'generate' || currentStep() === 'review') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+        <h2 class="text-xl font-semibold mb-4">Generation Process</h2>
+
+        @if(isGenerating()) {
+            <div class="w-full bg-neutral-200 rounded-full dark:bg-neutral-700">
+                <div class="bg-primary text-xs font-medium text-blue-100 text-center p-0.5 leading-none rounded-full" [style.width.%]="generationProgress()"> {{ generationProgress().toFixed(0) }}% </div>
+            </div>
+            <p class="text-sm text-center mt-2">Generating page {{ (generationProgress() / 100 * getInputData().length).toFixed(0) }} of {{ getInputData().length }}...</p>
+        }
+
+        @if(generatedPages().length > 0) {
+            @if (currentStep() === 'review') {
+                <div class="flex items-center space-x-2 my-4">
+                    <button (click)="exportResults('csv')" class="px-3 py-1.5 text-sm font-medium text-neutral-700 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-200 rounded-md hover:bg-neutral-200 border border-neutral-300 dark:border-neutral-700">Export CSV</button>
+                    <button (click)="exportResults('html')" class="px-3 py-1.5 text-sm font-medium text-neutral-700 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-200 rounded-md hover:bg-neutral-200 border border-neutral-300 dark:border-neutral-700 disabled:opacity-50" disabled>Export All HTML</button>
+                    <button (click)="exportResults('docx')" class="px-3 py-1.5 text-sm font-medium text-neutral-700 bg-neutral-100 dark:bg-neutral-800 dark:text-neutral-200 rounded-md hover:bg-neutral-200 border border-neutral-300 dark:border-neutral-700 disabled:opacity-50" disabled>Export All DOCX</button>
+                </div>
+            }
+            <div class="h-96 overflow-auto border dark:border-neutral-700 rounded-md">
+              <div class="overflow-x-auto">
+                <table class="min-w-full divide-y dark:divide-neutral-700">
+                    <thead class="bg-neutral-50 dark:bg-neutral-800 sticky top-0"><tr>
+                        <th class="p-2 text-left text-sm font-semibold">Page Title</th>
+                        <th class="p-2 text-left text-sm font-semibold">Status</th>
+                        <th class="p-2 text-left text-sm font-semibold">Actions</th>
+                    </tr></thead>
+                    <tbody class="divide-y dark:divide-neutral-700">
+                        @for(page of generatedPages(); track page.title) {
+                            <tr [class.bg-red-50]="page.status === 'failed'" [class.dark:bg-red-900/20]="page.status === 'failed'">
+                                <td class="p-2 text-sm whitespace-nowrap">{{page.title}}</td>
+                                <td class="p-2 text-sm">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full" 
+                                    [class.bg-green-100]="page.status === 'success'" [class.text-green-800]="page.status === 'success'"
+                                    [class.bg-red-100]="page.status === 'failed'" [class.text-red-800]="page.status === 'failed'">
+                                    {{page.status}}
+                                    </span>
+                                </td>
+                                <td class="p-2 text-sm space-x-2 whitespace-nowrap">
+                                    <button (click)="viewPage(page)" class="text-primary hover:underline">View</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+              </div>
+            </div>
+        }
+    </div>
+  }
+
+</div>
+
+@if(selectedPage(); as page) {
+  <div class="fixed inset-0 bg-black/70 z-40 flex items-center justify-center p-4" (click)="closeModal()">
+    <div class="relative max-w-4xl w-full h-[80vh] bg-white dark:bg-neutral-800 rounded-lg shadow-xl flex flex-col" (click)="$event.stopPropagation()">
+       <div class="p-4 border-b dark:border-neutral-700 flex justify-between items-center">
+         <h2 class="text-xl font-bold">{{ page.title }}</h2>
+         <button (click)="closeModal()" class="p-1.5">&times;</button>
+       </div>
+       <div class="p-6 overflow-y-auto flex-1">
+         <div class="prose dark:prose-invert max-w-none" [innerHTML]="page.content"></div>
+       </div>
+    </div>
+  </div>
+}

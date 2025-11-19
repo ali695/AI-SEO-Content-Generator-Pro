@@ -1,0 +1,135 @@
+
+<div class="space-y-8">
+  <div class="flex flex-wrap justify-between items-center gap-4">
+    <div>
+        <h1 class="text-3xl font-bold font-display text-neutral-900 dark:text-white">Blogs - Advanced Content Studio</h1>
+        <p class="text-neutral-600 dark:text-neutral-400 mt-1">Generate high-quality, SEO-optimized blog posts from just a topic.</p>
+    </div>
+    @if(currentStep() !== 'idle' || isGenerating()) {
+       <button (click)="startOver()" class="px-4 py-2 rounded-lg font-semibold text-sm border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800">Start Over</button>
+    }
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="w-full bg-neutral-200 dark:bg-neutral-700 rounded-full h-2.5">
+    <div class="bg-primary h-2.5 rounded-full transition-all duration-500" 
+      [style.width.%]="currentStep() === 'idle' ? 0 : (currentStep() === 'ideas' ? 25 : (currentStep() === 'outline' ? 50 : 100))"></div>
+  </div>
+
+
+  <!-- Step 1: Idea Generation -->
+  @if(currentStep() === 'idle') {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-xl font-semibold font-display mb-4">1. Start with a Topic</h2>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <input 
+          type="text"
+          [(ngModel)]="mainTopic"
+          (keyup.enter)="getBlogIdeas()"
+          placeholder="e.g., The future of AI in marketing"
+          class="flex-grow p-3 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary"
+        >
+        <button (click)="getBlogIdeas()" [disabled]="isGenerating()" class="w-full sm:w-auto px-5 py-3 rounded-lg font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 shadow-sm disabled:opacity-50 flex items-center justify-center">
+          @if (isGenerating()) {
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            <span>Generating...</span>
+          } @else {
+            <span>Generate Blog Ideas</span>
+          }
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Step 2: Choose an Idea -->
+  @if(currentStep() === 'ideas' && !isGenerating()) {
+    <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+      <h2 class="text-xl font-semibold font-display mb-4">2. Choose a Blog Idea</h2>
+      <div class="space-y-3">
+        @for(idea of blogIdeas(); track idea.title) {
+          <div (click)="selectIdeaAndGetOutline(idea)" class="p-4 border dark:border-neutral-800 rounded-lg hover:border-primary-500 dark:hover:border-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 cursor-pointer transition-colors">
+            <h3 class="font-semibold text-primary-600 dark:text-primary-400">{{ idea.title }}</h3>
+            <p class="text-sm text-neutral-500 dark:text-neutral-400">Keywords: {{ idea.keywords }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Step 3: Refine Outline -->
+  @if(currentStep() === 'outline' && !isGenerating()) {
+     <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+        <h2 class="text-xl font-semibold font-display mb-4">3. Review & Edit Your Outline</h2>
+        <p class="text-sm text-neutral-600 dark:text-neutral-400 mb-2">Based on: <span class="font-medium">{{ selectedIdea()?.title }}</span></p>
+        <textarea [(ngModel)]="outline" rows="10" class="w-full p-2 border border-neutral-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-800 focus:ring-primary focus:border-primary font-mono"></textarea>
+        <div class="flex justify-end mt-4">
+          <button (click)="generateFullArticle()" [disabled]="isGenerating()" class="w-full sm:w-auto px-5 py-2.5 rounded-lg font-semibold text-sm text-white bg-primary-600 hover:bg-primary-700 disabled:opacity-50 flex items-center justify-center">
+            Generate Full Article
+          </button>
+        </div>
+     </div>
+  }
+
+  <!-- Loading State Indicator -->
+  @if(isGenerating()) {
+      <div class="text-center py-12 px-6 bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-sm">
+         <div class="flex justify-center items-center">
+            <svg class="animate-spin h-8 w-8 text-primary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+         </div>
+         <h3 class="mt-4 text-lg font-medium text-neutral-900 dark:text-white">AI is working...</h3>
+         <p class="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+            @switch(currentStep()) {
+                @case('ideas') { <span>Generating creative blog ideas...</span> }
+                @case('outline') { <span>Building a powerful SEO outline...</span> }
+                @case('article') { <span>Writing your complete article... This may take a moment.</span> }
+            }
+         </p>
+    </div>
+  }
+
+  <!-- Step 4: Final Article -->
+  @if(currentStep() === 'article' && !isGenerating() && fullArticle(); as article) {
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+            <h1 class="text-3xl font-extrabold font-display mb-4">{{ article.title }}</h1>
+            <div class="prose dark:prose-invert max-w-none prose-neutral" [innerHTML]="article.htmlContent"></div>
+            <div class="mt-6 flex flex-wrap gap-2">
+                <button class="px-4 py-2 text-sm font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 rounded-lg border border-neutral-300 dark:border-neutral-700">Export as DOCX</button>
+                <button class="px-4 py-2 text-sm font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700 rounded-lg border border-neutral-300 dark:border-neutral-700">Export as Markdown</button>
+            </div>
+        </div>
+
+        <!-- SEO and Meta Column -->
+        <div class="lg:col-span-1 space-y-6">
+             <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-6 rounded-xl shadow-sm">
+                 <h3 class="font-semibold text-lg mb-4">Live SEO Score</h3>
+                  <div class="flex items-center justify-center">
+                    <div class="relative w-32 h-32">
+                        <svg class="w-full h-full" viewBox="0 0 36 36" style="transform: rotate(-90deg);"><path class="text-neutral-200 dark:text-neutral-700" stroke-width="2" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path><path class="text-primary" stroke-width="2" [attr.stroke-dasharray]="article.score + ', 100'" stroke-linecap="round" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path></svg>
+                        <div class="absolute inset-0 flex items-center justify-center"><span class="text-3xl font-bold">{{ article.score }}</span></div>
+                    </div>
+                </div>
+             </div>
+
+            <div class="bg-white/70 dark:bg-neutral-900/80 backdrop-blur-lg border border-neutral-200 dark:border-neutral-800 p-4 rounded-xl shadow-sm space-y-4">
+                <div>
+                    <div class="flex justify-between items-center"><h4 class="font-semibold">Meta Title</h4><button (click)="copyToClipboard(article.metaTitle)" class="text-xs text-primary hover:underline">Copy</button></div>
+                    <p class="text-sm p-2 bg-neutral-100 dark:bg-neutral-800 rounded mt-1">{{ article.metaTitle }}</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center"><h4 class="font-semibold">Meta Description</h4><button (click)="copyToClipboard(article.metaDescription)" class="text-xs text-primary hover:underline">Copy</button></div>
+                    <p class="text-sm p-2 bg-neutral-100 dark:bg-neutral-800 rounded mt-1">{{ article.metaDescription }}</p>
+                </div>
+                 <div>
+                    <h4 class="font-semibold">Permalink Slug</h4>
+                    <p class="text-sm p-2 bg-neutral-100 dark:bg-neutral-800 rounded mt-1 font-mono">{{ article.permalink }}</p>
+                </div>
+                <div>
+                    <div class="flex justify-between items-center"><h4 class="font-semibold">Schema Markup</h4><button (click)="copyToClipboard(JSON.stringify(article.schema, null, 2))" class="text-xs text-primary hover:underline">Copy</button></div>
+                    <pre class="text-xs p-2 bg-neutral-900 rounded mt-1 max-h-48 overflow-auto"><code>{{ JSON.stringify(article.schema, null, 2) }}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+  }
+</div>

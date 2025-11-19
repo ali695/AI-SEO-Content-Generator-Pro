@@ -1,0 +1,27 @@
+
+<div class="py-12 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-base font-semibold text-[#5B4FFF] tracking-wide uppercase">Our Tools</h2>
+      <p class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight sm:text-4xl">
+        The AI Content Creation Toolkit
+      </p>
+      <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500 dark:text-gray-400">
+        A complete suite of powerful, interconnected tools to handle every aspect of your content workflow.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      @for(tool of tools; track tool.id) {
+        <div class="bg-gray-50 dark:bg-gray-800/50 rounded-lg shadow-md p-6 flex flex-col items-start hover:shadow-xl hover:-translate-y-1 transition-all">
+          <div class="text-4xl mb-4">{{ tool.icon }}</div>
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ tool.name }}</h3>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400 flex-grow">{{ tool.description }}</p>
+          <button (click)="onNavigate(tool.id)" class="mt-6 w-full text-center font-semibold bg-gradient-to-r from-[#5B4FFF] to-[#00BFA6] text-white py-2 px-4 rounded-lg hover:opacity-90">
+            Open Tool
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</div>

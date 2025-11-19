@@ -1,0 +1,85 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Templates</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Use professional presets to jumpstart your content creation.</p>
+  </div>
+
+  <!-- Category Filters -->
+  <div class="border-b border-gray-200 dark:border-gray-700">
+    <nav class="-mb-px flex space-x-4 overflow-x-auto" aria-label="Tabs">
+      @for(category of categories(); track category) {
+        <button 
+          (click)="activeCategory.set(category)"
+          [class.border-accent]="activeCategory() === category"
+          [class.dark:border-accent-dark]="activeCategory() === category"
+          [class.text-accent]="activeCategory() === category"
+          [class.dark:text-accent-dark]="activeCategory() === category"
+          class="whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors"
+        >
+          {{ category }}
+        </button>
+      }
+    </nav>
+  </div>
+  
+  @if (filteredTemplates().length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      @for (template of filteredTemplates(); track template.name) {
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-lg shadow-md flex flex-col justify-between hover:shadow-lg hover:scale-[1.02] transition-all duration-200">
+          <div>
+             <div class="flex justify-between items-start">
+                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">{{ template.name }}</h3>
+                <span class="px-2 py-0.5 text-xs font-medium rounded-full capitalize"
+                    [class.bg-blue-100]="template.type === 'page'" [class.text-blue-800]="template.type === 'page'"
+                    [class.dark:bg-blue-900]="template.type === 'page'" [class.dark:text-blue-300]="template.type === 'page'"
+                    [class.bg-green-100]="template.type === 'blog'" [class.text-green-800]="template.type === 'blog'"
+                    [class.dark:bg-green-900]="template.type === 'blog'" [class.dark:text-green-300]="template.type === 'blog'"
+                     [class.bg-orange-100]="template.type === 'product'" [class.text-orange-800]="template.type === 'product'"
+                    [class.dark:bg-orange-900]="template.type === 'product'" [class.dark:text-orange-300]="template.type === 'product'"
+                    [class.bg-purple-100]="template.type === 'keyword'" [class.text-purple-800]="template.type === 'keyword'"
+                    [class.dark:bg-purple-900]="template.type === 'keyword'" [class.dark:text-purple-300]="template.type === 'keyword'"
+                >{{ template.type }}</span>
+            </div>
+            <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ template.description }}</p>
+          </div>
+          <div class="mt-4 flex items-center space-x-2">
+            <button (click)="loadTemplate(template.name)" class="w-full px-4 py-2 text-sm font-medium text-white bg-accent rounded-md hover:bg-blue-700 dark:hover:bg-blue-500">Use This Template</button>
+            <button (click)="previewTemplate(template)" class="p-2 text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600" title="Preview Template">
+               <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" /><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 010-1.18l.877-.529A1.651 1.651 0 002.04 7.64l-.264-1.256a1.651 1.651 0 011.03-1.898l1.17-.436c.47-.175.82-.622 1.01-1.134l.39-1.168a1.651 1.651 0 013.141 0l.39 1.168c.19.512.54 1.01 1.01 1.134l1.17.436a1.651 1.651 0 011.03 1.898l-.264 1.256a1.651 1.651 0 00.502 1.256l.877.529a1.651 1.651 0 010 1.18l-.877.529a1.651 1.651 0 00-.502 1.256l.264 1.256a1.651 1.651 0 01-1.03 1.898l-1.17-.436a1.651 1.651 0 00-1.01 1.134l-.39 1.168a1.651 1.651 0 01-3.141 0l-.39-1.168a1.651 1.651 0 00-1.01-1.134l-1.17-.436a1.651 1.651 0 01-1.03-1.898l.264-1.256a1.651 1.651 0 00-.502-1.256l-.877-.529zM15 10a5 5 0 11-10 0 5 5 0 0110 0z" clip-rule="evenodd" /></svg>
+            </button>
+            @if(template.category === 'Custom') {
+              <button (click)="deleteTemplate(template.name)" class="p-2 text-gray-500 dark:text-gray-400 bg-gray-100 dark:bg-gray-700 rounded-md hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-red-500" title="Delete Template">
+                <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8.75 1A2.75 2.75 0 006 3.75v.443c-.795.077-1.58.22-2.365.468a.75.75 0 10.23 1.482l.149-.046a.75.75 0 01.54 1.113M17.5 9.097a.75.75 0 00-1.21-.613l-1.44 2.16a.75.75 0 001.21.613l1.44-2.16zM4.75 12.006a.75.75 0 011.042.06l1.1 1.284a.75.75 0 01-1.1 1.02l-1.1-1.284a.75.75 0 01.058-1.08zM10 12a.75.75 0 00-1.5 0v3.75a.75.75 0 001.5 0V12zM3 9.75a.75.75 0 01.75-.75h12.5a.75.75 0 010 1.5H3.75A.75.75 0 013 9.75zM8.065 4.684a.75.75 0 01.18-.18l1.45-1.45a.75.75 0 011.06 1.06l-1.45 1.45a.75.75 0 01-1.06-1.06z" clip-rule="evenodd" /></svg>
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="text-center py-12 px-6 bg-white dark:bg-gray-800 rounded-lg shadow-md">
+       <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">No templates found for this category</h3>
+    </div>
+  }
+</div>
+
+<!-- Preview Modal -->
+@if(selectedTemplate(); as template) {
+  <div class="fixed inset-0 bg-black/70 z-40 flex items-center justify-center p-4" (click)="closeModal()">
+    <div class="relative max-w-lg w-full bg-white dark:bg-slate-800 rounded-lg shadow-xl p-6" (click)="$event.stopPropagation()">
+       <h2 class="text-2xl font-bold">{{ template.name }}</h2>
+       <p class="mt-2 text-gray-600 dark:text-gray-400">{{ template.description }}</p>
+       <div class="mt-4 p-4 bg-gray-100 dark:bg-gray-700 rounded-md">
+         <h4 class="font-semibold">Recommended Model</h4>
+         <p class="text-sm capitalize">{{ template.recommendedModel }}</p>
+         <h4 class="font-semibold mt-2">Type</h4>
+         <p class="text-sm capitalize">{{ template.type }}</p>
+       </div>
+       <div class="mt-6 flex justify-end space-x-2">
+         <button (click)="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 dark:bg-gray-600 dark:text-gray-200 rounded-md hover:bg-gray-200">Close</button>
+         <button (click)="loadTemplate(template.name)" class="px-4 py-2 text-sm font-medium text-white bg-accent rounded-md hover:bg-blue-700">Use This Template</button>
+       </div>
+    </div>
+  </div>
+}

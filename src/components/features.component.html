@@ -1,0 +1,39 @@
+
+<div class="py-12 bg-white dark:bg-slate-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h2 class="text-base font-semibold text-[#5B4FFF] tracking-wide uppercase">Features</h2>
+      <p class="mt-2 text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight sm:text-4xl">
+        A Better Way to Create Content
+      </p>
+      <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-500 dark:text-gray-400">
+        AI Page Generator Pro provides an all-in-one toolkit to accelerate your content workflow from research to publication.
+      </p>
+    </div>
+
+    <div class="mt-12">
+      <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        @for(feature of features; track feature.name) {
+          <div class="pt-6">
+            <div class="flow-root bg-gray-50 dark:bg-gray-800/50 rounded-lg px-6 pb-8 h-full">
+              <div class="-mt-6">
+                <div>
+                  <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-[#5B4FFF] to-[#00BFA6] rounded-md shadow-lg text-4xl">
+                    {{ feature.icon }}
+                  </span>
+                </div>
+                <h3 class="mt-8 text-lg font-medium text-gray-900 dark:text-white tracking-tight">{{ feature.name }}</h3>
+                <p class="mt-5 text-base text-gray-500 dark:text-gray-400">
+                  {{ feature.description }}
+                </p>
+                <button (click)="onNavigate(feature.id)" class="mt-5 text-sm font-semibold text-[#5B4FFF] hover:underline">
+                  Try Now &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

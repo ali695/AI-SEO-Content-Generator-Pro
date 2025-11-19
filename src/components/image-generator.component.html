@@ -1,0 +1,167 @@
+
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">Image Generator Pro</h1>
+    <p class="text-gray-600 dark:text-gray-400 mt-1">Find stock images or create originals with AI for your content.</p>
+  </div>
+  
+  <div class="bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 p-6 rounded-xl shadow-md space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end">
+       <div class="md:col-span-2 lg:col-span-6">
+         <label for="prompt" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Prompt</label>
+          <input 
+            type="text"
+            id="prompt"
+            [(ngModel)]="prompt"
+            (keyup.enter)="generate()"
+            placeholder="e.g., a modern office building in San Francisco at sunset"
+            class="mt-1 w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent"
+          >
+       </div>
+
+       <div>
+          <label for="mode" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Mode</label>
+           <select id="mode" [(ngModel)]="mode" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+              <option value="search">Search Stock Images</option>
+              <option value="ai">Generate with AI</option>
+          </select>
+       </div>
+       
+       @if (mode() === 'search') {
+        <div>
+            <label for="search-source" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Source</label>
+            <select id="search-source" [(ngModel)]="searchSource" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+                <option value="unsplash">Unsplash</option>
+                <option value="freepik">Pexels</option>
+            </select>
+        </div>
+        <div>
+            <label for="search-orientation" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Orientation</label>
+            <select id="search-orientation" [(ngModel)]="searchOrientation" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+                <option value="any">Any</option>
+                <option value="landscape">Landscape</option>
+                <option value="portrait">Portrait</option>
+                <option value="square">Square</option>
+            </select>
+        </div>
+        <div>
+            <label for="search-color" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Color</label>
+            <select id="search-color" [(ngModel)]="searchColor" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+                <option value="any">Any Color</option>
+                <option value="black_and_white">Black & White</option>
+                <option value="red">Red</option>
+                <option value="orange">Orange</option>
+                <option value="yellow">Yellow</option>
+                <option value="green">Green</option>
+                <option value="blue">Blue</option>
+                <option value="purple">Purple</option>
+            </select>
+        </div>
+        <div>
+            <label for="search-collection" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Collection ID</label>
+            <input id="search-collection" [(ngModel)]="searchCollection" placeholder="e.g., Office, Nature" class="mt-1 w-full p-3 border border-gray-300 dark:border-gray-600 rounded-md bg-white dark:bg-gray-700 focus:ring-accent focus:border-accent">
+        </div>
+       } @else {
+        <div>
+            <label for="ai-source" class="block text-sm font-medium text-gray-700 dark:text-gray-300">AI Model</label>
+            <select id="ai-source" [(ngModel)]="aiSource" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+                <option value="gemini">Gemini Vision (Imagen)</option>
+            </select>
+        </div>
+        <div>
+            <label for="style" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Style</label>
+            <select id="style" [(ngModel)]="style" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+              <option value="realistic">Realistic</option>
+              <option value="photorealistic">Photorealistic</option>
+              <option value="3d render">3D Render</option>
+              <option value="cinematic">Cinematic</option>
+              <option value="minimalist">Minimalist</option>
+              <option value="illustration">Illustration</option>
+            </select>
+        </div>
+        <div>
+            <label for="orientation" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Orientation</label>
+            <select id="orientation" [(ngModel)]="orientation" class="mt-1 w-full p-3 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-accent focus:border-accent text-base rounded-md">
+              <option value="square">Square (1:1)</option>
+              <option value="landscape">Landscape (16:9)</option>
+              <option value="portrait">Portrait (9:16)</option>
+            </select>
+        </div>
+       }
+
+       <div class="flex justify-end" [class.lg:col-span-2]="mode() === 'ai'">
+        <button (click)="generate()" [disabled]="isLoading()" class="w-full bg-gradient-to-r from-accent to-green-500 dark:from-accent-dark dark:to-green-400 text-white font-bold py-3 px-6 rounded-lg shadow-md hover:opacity-90 disabled:opacity-50 flex items-center justify-center">
+            @if (isLoading()) {
+            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <span>Generating...</span>
+            } @else {
+            <svg class="w-5 h-5 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+            </svg>
+            <span>{{ mode() === 'search' ? 'Search' : 'Generate' }}</span>
+            }
+        </button>
+    </div>
+    </div>
+  </div>
+  
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+    @if(isLoading()) {
+      @for (_ of [1,2,3,4,5,6,7,8]; track _) {
+        <div class="aspect-square bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
+      }
+    } @else {
+      @for (image of results(); track image.id) {
+        <div class="group relative aspect-square cursor-pointer" (click)="openModal(image)">
+          <img [src]="image.url" [alt]="image.alt" class="w-full h-full object-cover rounded-lg">
+          <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-60 transition-all duration-300 rounded-lg flex items-center justify-center p-2">
+             <div class="opacity-0 group-hover:opacity-100 flex items-center space-x-1 sm:space-x-2 transition-opacity">
+                <button (click)="$event.stopPropagation(); downloadImage(image.url, image.alt)" class="p-2 bg-white/80 text-gray-900 rounded-full shadow-lg hover:bg-white" title="Download">
+                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M10.75 2.75a.75.75 0 00-1.5 0v8.614L6.295 8.235a.75.75 0 10-1.09 1.03l4.25 4.5a.75.75 0 001.09 0l4.25-4.5a.75.75 0 00-1.09-1.03l-2.955 3.129V2.75z" /><path d="M3.5 12.75a.75.75 0 00-1.5 0v2.5A2.75 2.75 0 004.75 18h10.5A2.75 2.75 0 0018 15.25v-2.5a.75.75 0 00-1.5 0v2.5c0 .69-.56 1.25-1.25 1.25H4.75c-.69 0-1.25-.56-1.25-1.25v-2.5z" /></svg>
+                </button>
+                <button (click)="$event.stopPropagation(); copyUrl(image.url)" class="p-2 bg-white/80 text-gray-900 rounded-full shadow-lg hover:bg-white" title="Copy URL">
+                   <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path d="M7.5 2.5a.5.5 0 00-1 0v.5h-2a.5.5 0 00-.5.5v13.5a.5.5 0 00.5.5h11a.5.5 0 00.5-.5V3.5a.5.5 0 00-.5-.5h-2V2.5a.5.5 0 00-1 0v.5h-5V2.5zM5 4h10v12.5H5V4z" /></svg>
+                </button>
+                <!-- Social Share Buttons -->
+                <button (click)="$event.stopPropagation(); shareImage('twitter', image.url, image.alt)" class="p-2 bg-white/80 text-gray-900 rounded-full shadow-lg hover:bg-white" title="Share on Twitter">
+                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </button>
+                 <button (click)="$event.stopPropagation(); shareImage('facebook', image.url, image.alt)" class="p-2 bg-white/80 text-gray-900 rounded-full shadow-lg hover:bg-white" title="Share on Facebook">
+                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                </button>
+                 <button (click)="$event.stopPropagation(); shareImage('linkedin', image.url, image.alt)" class="p-2 bg-white/80 text-gray-900 rounded-full shadow-lg hover:bg-white" title="Share on LinkedIn">
+                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </button>
+             </div>
+          </div>
+        </div>
+      }
+    }
+  </div>
+
+  @if (!isLoading() && results().length === 0) {
+     <div class="col-span-full text-center py-12 px-6 bg-white/50 dark:bg-slate-800/50 backdrop-blur-lg border border-white/20 rounded-xl shadow-md">
+        <svg class="mx-auto h-12 w-12 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+         <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+        </svg>
+        <h3 class="mt-2 text-sm font-medium text-gray-900 dark:text-white">Start your search</h3>
+        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Enter a prompt above to find or generate images.</p>
+    </div>
+  }
+</div>
+
+<!-- Image Preview Modal -->
+@if(selectedImage(); as image) {
+  <div class="fixed inset-0 bg-black/70 z-40 flex items-center justify-center p-4" (click)="closeModal()">
+    <div class="relative max-w-3xl max-h-[80vh] bg-gray-800 rounded-lg shadow-xl" (click)="$event.stopPropagation()">
+       <img [src]="image.url" [alt]="image.alt" class="object-contain w-full h-full max-h-[80vh] rounded-lg">
+       <button (click)="closeModal()" class="absolute -top-2 -right-2 p-1.5 bg-white text-gray-800 rounded-full shadow-lg">&times;</button>
+       <div class="absolute bottom-0 left-0 w-full bg-black/50 text-white p-4 rounded-b-lg">
+         <p class="text-sm">{{ image.alt }}</p>
+       </div>
+    </div>
+  </div>
+}
